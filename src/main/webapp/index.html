@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Online course enrollment system</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f4f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        width: 400px;
+        margin: 50px auto;
+        background-color: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px lightgray;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+	<h1>Student Details</h1>
+	<form action="EnrollServlet" method="post">
+		<label>Student name: </label>
+		<input type="text" placeholder="Enter student name" name="student_name" required>
+		<label>Email: </label>
+		<input type="email" placeholder="Enter email" name="student_email" required>
+		<label>Phone Number: </label>
+		<input type="tel" placeholder="Enter phone number" name="phone_number" pattern="[0-9]{10}" required>
+		<label>Course Name: </label>
+		<input type="text" placeholder="Enter course name" name="course_name" required>
+		<label>Course duration: </label>
+		<input type="text" placeholder="Enter course duration" name="course_duration" required>
+		<label>Course mode</label>
+		<select name="mode" required>
+			<option value="" disabled selected>Select Mode</option>
+		    <option value="Online">Online</option>
+		    <option value="Offline">Offline</option>
+		</select>
+		<button type="submit">Enroll Now</button>
+	</form>
+</div>
+<a href="GetStudentsServlet">View Enrolled Students</a>
+</body>
+</html>
